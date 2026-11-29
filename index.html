@@ -495,11 +495,45 @@ body.modal-open ._w-video-widget{z-index:1!important}
 /* вікно «Заповни форму…» (іконка дзвінка, кнопки консультації): поля ближче одне до одного */
 #modal-feedback .form-group{margin-bottom:10px!important}
 #modal-feedback .control-label{margin-bottom:4px!important}
-#modal-feedback textarea.form-control{min-height:110px;height:auto;resize:vertical;padding-top:12px;line-height:1.4}
 </style>
 <style id="yes-modal-form-bottom">
 /* вікно форми з іконки дзвінка: більше місця під кнопкою «Записатись на консультацію» */
 #modal-feedback .feedback-form__form-footer{padding-bottom:28px!important}
+</style>
+<style id="yes-even-gaps">
+/* однакова відстань між усіма блоками сторінки — 80px */
+main section.intro,main #why,main #cases,main #programs,main #path,main #compare,main #events,main section.top-carousel,main #reviews,main section.news-box,main #faq{margin-bottom:80px!important}
+</style>
+<style id="yes-why-cards">
+/* «Чому саме ми?» — 4 компактні картки 2×2 із заголовками */
+#why .tiles-box__title{margin-bottom:22px!important}
+#why .why-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin:0!important;padding:0 16px!important}
+#why .why-card{background:#fff;border-radius:20px;box-shadow:0 8px 24px rgba(20,67,239,.10);padding:16px 14px 18px!important;margin:0!important;width:auto!important;max-width:none!important;flex:none!important;text-align:left!important;display:flex;flex-direction:column}
+#why .why-card .tiles-box__list-image{height:auto!important;margin:0 0 10px!important;padding:0!important;text-align:left!important;display:block}
+#why .why-card .tiles-box__list-image-i,#why .why-card .tiles-box__list-image-i.why-cap{height:58px!important;width:auto!important;max-height:none!important;margin:0!important;display:block}
+#why .why-card__title{font-size:17px!important;line-height:1.2!important;font-weight:500!important;margin:0 0 6px!important;color:#1d1d1f}
+#why .why-card__title .cnt{font-weight:500;color:inherit}
+#why .why-card .tiles-box__list-text{font-size:14px!important;line-height:1.45!important;color:#555!important;margin:0!important;text-align:left!important}
+#why .why-card .tiles-box__list-text .cnt{color:inherit}
+#why .why-card .tiles-box__list-text b{font-weight:500;color:inherit}
+#why .tiles-box__list-item:nth-child(4){padding-top:16px!important}
+</style>
+<style id="yes-success-card">
+/* «Дякую! Ваш запит відправлено» у формі «Хочу на консультацію» — біла картка з жовтою плямою і галочкою */
+main .feedback-form_simple .fs-card,#modal-feedback .fs-card{background:#fff;border-radius:24px;box-shadow:0 12px 34px rgba(20,67,239,.14);padding:34px 22px 32px!important;margin:40px 0 0;text-align:center}
+main .feedback-form_simple .fs-ico,#modal-feedback .fs-ico{display:block;width:92px;height:97px;margin:0 auto 18px}
+main .feedback-form_simple .fs-card .feedback-form__success-title,#modal-feedback .fs-card .feedback-form__success-title{font-size:32px!important;line-height:1.15!important;font-weight:500!important;margin:0 0 6px!important}
+main .feedback-form_simple .fs-sub,#modal-feedback .fs-sub{font-size:19px;font-weight:500;color:#1443EF;margin:0 0 14px}
+main .feedback-form_simple .fs-card .feedback-form__success-text,#modal-feedback .fs-card .feedback-form__success-text{font-size:16px!important;line-height:1.5!important;color:#555!important;margin:0!important;max-width:280px;margin-left:auto!important;margin-right:auto!important}
+#modal-feedback .fs-card{margin:6px 0 42px!important;box-shadow:none!important}
+</style>
+<style id="yes-forms-compact">
+/* усі спливаючі форми: менше зайвого місця зверху/знизу та між блоками */
+#modal-feedback .modal-content{padding-top:56px!important;padding-bottom:20px!important}
+#modal-feedback .feedback-form__title{margin-bottom:18px!important;padding:0!important}
+#modal-feedback .feedback-form__form-footer{padding-top:10px!important;padding-bottom:22px!important}
+#modal-feedback .feedback-form__success{padding-bottom:30px!important}
+#modal-email .modal-content{padding-top:34px!important;padding-bottom:36px!important}
 </style>
 <style id="yes-ev-all-hover">
 /* «Усі події» і «Підібрати програму»: при наведенні жовті, як кнопки YES Center (#f6cf2a), текст темний; при натисканні трохи темніший жовтий */
@@ -703,22 +737,26 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
     </section>
     <section class="tiles-box" id="why">
       <h2 class="tiles-box__title">Чому саме ми?</h2>
-      <div class="tiles-box__list">
-        <div class="tiles-box__list-item">
+      <div class="tiles-box__list why-grid">
+        <div class="tiles-box__list-item why-card">
           <div class="tiles-box__list-image"><img class="tiles-box__list-image-i why-cap" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22163%22%20height%3D%22172%22%20viewBox%3D%220%200%20163%20172%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M125.193%20163.749c35.783-20.66%2047.61-83.575%2027.862-117.779C133.307%2011.766%2057.945-12.2%2022.162%208.46c-35.782%2020.659-19.747%2081.336%200%20115.54%2019.748%2034.204%2067.25%2060.408%20103.031%2039.749z%22%20fill%3D%22%23FD0%22/%3E%3Cg%20transform%3D%22translate%2882%2086%29%20scale%281.08%29%20translate%28-82%20-79.5%29%22%3E%3Cpath%20d%3D%22M117.702%2063.472L94.86%2054.779a1.07%201.07%200%2010-.764%202.001l20.213%207.693-13.993%205.326-17.598-7.954a1.07%201.07%200%2010-.885%201.951l15.659%207.077-15.217%205.791L50.24%2064.473%2082.274%2052.28l7.895%203.005a1.07%201.07%200%2010.764-2.001l-8.276-3.15a1.075%201.075%200%2000-.765%200L46.846%2063.472c-.415.158-.69.557-.69%201v4.891c0%20.444.275.843.69%201.001L57.79%2074.53v3.71a1.072%201.072%200%20002.146%200v-2.893L81.892%2083.7a1.08%201.08%200%2000.765%200l16.55-6.298v16.948a36.556%2036.556%200%2001-16.933%204.182%2036.547%2036.547%200%2001-22.338-7.654v-8.355a1.072%201.072%200%2000-2.146%200v8.874c0%20.325.148.632.402.835a38.698%2038.698%200%200024.082%208.442%2038.706%2038.706%200%200016.933-3.923v4.334a4.077%204.077%200%2000-3.004%203.925%204.078%204.078%200%20004.077%204.07%204.078%204.078%200%20004.076-4.07%204.077%204.077%200%2000-3.003-3.925v-5.465a38.242%2038.242%200%20005.004-3.388%201.07%201.07%200%2000.403-.835v-16.87l10.942-4.164a1.07%201.07%200%2000.69-1.001v-4.89c0-.444-.274-.843-.69-1.001zm-15.491%2041.54a1.932%201.932%200%2001-3.862%200%201.932%201.932%200%20013.862%200zM48.3%2066.026l32.9%2012.521v2.598l-32.9-12.52v-2.599zm35.046%2015.12v-2.599l15.86-6.036v2.599l-15.86%206.035zm21.267%209.731a35.942%2035.942%200%2001-3.261%202.255V76.586l3.26-1.241v15.533zm-3.261-16.584v-2.598l14.894-5.669v2.598l-14.894%205.669z%22%20fill%3D%22%23000%22%20fill-rule%3D%22nonzero%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" alt="" role="presentation"></div>
-          <div class="tiles-box__list-text"><b class="cnt" data-to="15">15</b> років досвіду та <b class="cnt" data-to="5500">5500</b>+ студентів — ми знаємо всі нюанси вступу й подбаємо про деталі.</div>
+          <h3 class="why-card__title"><b class="cnt" data-to="15">15</b> років досвіду</h3>
+          <div class="tiles-box__list-text">Понад <b class="cnt" data-to="5500">5500</b> студентів вступили за нашої підтримки — ми знаємо всі нюанси вступу.</div>
         </div>
-        <div class="tiles-box__list-item">
+        <div class="tiles-box__list-item why-card">
           <div class="tiles-box__list-image"><img class="tiles-box__list-image-i" src="https://yescenter.com.ua/wp-content/uploads/2020/02/info-icon-4.svg" alt="" role="presentation"></div>
+          <h3 class="why-card__title">Широкий вибір закладів</h3>
           <div class="tiles-box__list-text"><b class="cnt" data-to="1500">1500</b>+ перевірених закладів — державні та приватні університети у <b class="cnt" data-to="25">25</b> країнах.</div>
         </div>
-        <div class="tiles-box__list-item">
+        <div class="tiles-box__list-item why-card">
           <div class="tiles-box__list-image"><img class="tiles-box__list-image-i" src="https://yescenter.com.ua/wp-content/uploads/2020/02/info-icon-6.svg" alt="" role="presentation"></div>
+          <h3 class="why-card__title">Стипендії та гранти</h3>
           <div class="tiles-box__list-text">Шукаємо програми з оптимальною вартістю, стипендії та можливості отримати грант.</div>
         </div>
-        <div class="tiles-box__list-item">
-          <div class="tiles-box__list-image"><img class="tiles-box__list-image-i why-cap" src="https://yescenter.com.ua/wp-content/uploads/2020/02/info-icon-7.svg" alt="" role="presentation"></div>
-          <div class="tiles-box__list-text">Освітні програми для будь-якого віку</div>
+        <div class="tiles-box__list-item why-card">
+          <div class="tiles-box__list-image"><img class="tiles-box__list-image-i why-cap" src="https://yescenter.com.ua/wp-content/uploads/2020/02/info-icon-5.svg" alt="" role="presentation"></div>
+          <h3 class="why-card__title">Індивідуальний підхід</h3>
+          <div class="tiles-box__list-text">Розробляємо персональну стратегію вступу з урахуванням ваших цілей, можливостей та бюджету.</div>
         </div>
       </div>
     </section>
@@ -775,21 +813,20 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
     </section>
 
 <section class="programs-box" id="programs">
-  <h2 class="programs-box__title">Вибери свою програму</h2>
-  <div class="prog-acc"><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-1.svg" alt=""><span class="prog-acc__title">Вища освіта</span></summary><div class="prog-acc__body"><p>Освіта за кордоном — це новий рівень можливостей, доступ до якісної освіти, цінні знайомства та широкі перспективи професійного розвитку.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/study/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-5.svg" alt=""><span class="prog-acc__title">Середня освіта</span></summary><div class="prog-acc__body"><p>Планування майбутнього для своєї дитини зі шкільного віку — дуже свідомий підхід. Середня освіта за кордоном стане гарантією полегшеного вступу у найкращі університети світу.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/srednya-osvita/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-2.svg" alt=""><span class="prog-acc__title">Work & travel</span></summary><div class="prog-acc__body"><p>Студентська програма WORK AND TRAVEL допомагає поєднати отримання першого робочого досвіду, активної практики англійської мови, подорожі та спогади, які ти запам’ятаєш на все життя.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/work-travel/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-3.svg" alt=""><span class="prog-acc__title">Мовні курси</span></summary><div class="prog-acc__body"><p>Вивчайте іноземну мову в середовищі її носіїв, відкривайте нові країни, знайомтеся з людьми з усього світу та наповнюйте життя яскравими враженнями.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/movni-kursy/">Дізнатися більше</a></div></details></div>
+  <h2 class="programs-box__title">Виберіть свою програму</h2>
+  <div class="prog-acc"><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-1.svg" alt=""><span class="prog-acc__title">Вища освіта</span></summary><div class="prog-acc__body"><p>Освіта за кордоном — це новий рівень можливостей, доступ до якісної освіти, цінні знайомства та широкі перспективи професійного розвитку.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/study/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-5.svg" alt=""><span class="prog-acc__title">Середня освіта</span></summary><div class="prog-acc__body"><p>Планування майбутнього для своєї дитини зі шкільного віку — дуже свідомий підхід. Середня освіта за кордоном стане гарантією полегшеного вступу у найкращі університети світу.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/srednya-osvita/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-2.svg" alt=""><span class="prog-acc__title">Work & travel</span></summary><div class="prog-acc__body"><p>Студентська програма WORK AND TRAVEL допомагає поєднати отримання першого робочого досвіду, активної практики англійської мови, подорожі та спогади, які ви запам’ятаєте на все життя.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/work-travel/">Дізнатися більше</a></div></details><details class="nb-card prog-acc__item"><summary class="prog-acc__head"><img class="prog-acc__ico" src="https://yescenter.com.ua/wp-content/uploads/2019/11/program-img-3.svg" alt=""><span class="prog-acc__title">Мовні курси</span></summary><div class="prog-acc__body"><p>Вивчайте іноземну мову в середовищі її носіїв, відкривайте нові країни, знайомтеся з людьми з усього світу та наповнюйте життя яскравими враженнями.</p><a class="btn btn-default prog-acc__btn" href="https://yescenter.com.ua/program_type/movni-kursy/">Дізнатися більше</a></div></details></div>
   <div class="programs-box__footer"><a class="programs-box__more btn btn-default" href="https://yescenter.com.ua/programs/">Більше програм</a></div>
 </section>
     <section class="nb" id="path">
       <h2 class="nb-title">Шлях від першої<br>зустрічі до вступу</h2>
       <div class="nb-lead">Ми організовуємо кожен етап вступу, координуємо всі процеси та беремо на себе найскладніші завдання.</div>
       <div class="swipe road-path">
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M21 13h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2v3l-4-3h-4a2 2 0 0 1-2-2v-2"/></svg></div><span class="road-step__no">1</span></div><h3 class="road-step__title">Знайомство</h3><p class="road-step__text">Обговорюємо ваші цілі, інтереси, бюджет, академічний профіль і можливості для вступу.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V4"/><path d="M16 7h10l3 3-3 3H16z"/><path d="M16 15H7l-3 3 3 3h9"/></svg></div><span class="road-step__no">2</span></div><h3 class="road-step__title">Вибір напряму</h3><p class="road-step__text">Визначаємо спеціальність і країну, підбираємо навчальні заклади та доступні стипендіальні програми.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5V3h8v2"/><path d="M11 13h10M11 18h10M11 23h6"/></svg></div><span class="road-step__no">3</span></div><h3 class="road-step__title">Підготовка</h3><p class="road-step__text">Готуємо документи, мотиваційні листи та допомагаємо з необхідними іспитами.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M28 4L3 14l10 4 4 10z"/><path d="M28 4L13 18"/></svg></div><span class="road-step__no">4</span></div><h3 class="road-step__title">Подача на вступ</h3><p class="road-step__text">Реєструємо на вступні випробування, подаємо заявки до навчальних закладів і стипендіальних програм та контролюємо їх розгляд.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="18" height="26" rx="2"/><circle cx="16" cy="13" r="4.5"/><path d="M11.5 13h9M16 8.5c-1.6 1.6-1.6 7.4 0 9M16 8.5c1.6 1.6 1.6 7.4 0 9"/><path d="M11 23h10"/></svg></div><span class="road-step__no">5</span></div><h3 class="road-step__title">Віза</h3><p class="road-step__text">Допомагаємо підготувати документи для візи та супроводжуємо до її отримання.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L16 5l12 10"/><path d="M7 13v15h18V13"/><path d="M13 28v-8h6v8"/></svg></div><span class="road-step__no">6</span></div><h3 class="road-step__title">Житло</h3><p class="road-step__text">Допомагаємо знайти й забронювати житло та надаємо рекомендації з організаційних питань.</p></div>
-        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-7 14 7-14 7z"/><path d="M8 15v7c0 2 3.6 4 8 4s8-2 8-4v-7"/><path d="M30 12v8"/></svg></div><span class="road-step__no">7</span></div><h3 class="road-step__title">Адаптація</h3><p class="road-step__text">Залишаємося на зв'язку та допомагаємо з питаннями, які виникають під час навчання.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M21 13h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2v3l-4-3h-4a2 2 0 0 1-2-2v-2"/></svg></div><span class="road-step__no">1</span></div><h3 class="road-step__title">Знайомство</h3><p class="road-step__text">Обговорюємо ваші цілі, інтереси, побажання щодо навчання та бюджет.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/><circle cx="16" cy="16" r="1"/></svg></div><span class="road-step__no">2</span></div><h3 class="road-step__title">Профорієнтація</h3><p class="road-step__text">Визначаємо сильні сторони та обираємо напрям навчання, який відповідатиме вашим здібностям і планам на майбутнє.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V4"/><path d="M16 7h10l3 3-3 3H16z"/><path d="M16 15H7l-3 3 3 3h9"/></svg></div><span class="road-step__no">3</span></div><h3 class="road-step__title">Стратегія</h3><p class="road-step__text">Розробляємо персональний план вступу, визначаємо спеціальність і країну, підбираємо навчальні заклади та надаємо рекомендації щодо підсилення кейсу.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3.5H9a2.5 2.5 0 0 0-2.5 2.5v20A2.5 2.5 0 0 0 9 28.5h14a2.5 2.5 0 0 0 2.5-2.5V10z"/><path d="M19 3.5V10h6.5"/><path d="M11 17.5l3.5 3.5 6.5-7"/></svg></div><span class="road-step__no">4</span></div><h3 class="road-step__title">Подача на вступ</h3><p class="road-step__text">Готуємо й перекладаємо документи, допомагаємо з мотиваційними листами та подаємо заявки до університетів і стипендіальних програм.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8.5" width="23" height="19" rx="3"/><path d="M12 8.5V4h8v4.5"/><path d="M11.5 12.5v11M20.5 12.5v11"/><circle cx="10" cy="29.3" r="1.4"/><circle cx="22" cy="29.3" r="1.4"/></svg></div><span class="road-step__no">5</span></div><h3 class="road-step__title">Підготовка до переїзду</h3><p class="road-step__text">Супроводжуємо оформлення візи і допомагаємо з пошуком та бронюванням перевіреного житла.</p></div>
+        <div class="road-step"><div class="road-step__badge"><div class="road-step__circle"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27.5S4 20.6 4 12.4A6.4 6.4 0 0 1 16 9.3a6.4 6.4 0 0 1 12 3.1c0 8.2-12 15.1-12 15.1z"/></svg></div><span class="road-step__no">6</span></div><h3 class="road-step__title">Адаптація</h3><p class="road-step__text">Залишаємося на зв'язку після переїзду та допомагаємо з питаннями, які виникають під час адаптації й навчання.</p></div>
       </div>
       <a class="btn btn-default nb-more" href="#modal-feedback" data-toggle="modal">Почати з консультації</a>
     </section>
@@ -872,7 +909,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
             <span class="country-card__content">
               <span class="country-card__title">Канада</span>
               <span class="country-card__text">Канада — це потужна комбінація країни Нового Світу з прогресивною соціальною політикою.
-Студентське життя в Канаді відкриває для тебе весь спектр можливостей та отримання досвіду для майбутньої кар’єри.</span><span class="cc-more" role="button" onclick="ccToggle(event,this)">Читати повністю</span>
+Студентське життя в Канаді відкриває для вас весь спектр можливостей та отримання досвіду для майбутньої кар’єри.</span><span class="cc-more" role="button" onclick="ccToggle(event,this)">Читати повністю</span>
             </span>
           </a>
         </div>
@@ -894,7 +931,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
             </span>
             <span class="country-card__content">
               <span class="country-card__title">США</span>
-              <span class="country-card__text">Америка — країна можливостей, тож якщо відчуваєш в собі потужний потенціал, тут ти зможеш розкрити його по максимуму.
+              <span class="country-card__text">Америка — країна можливостей, тож якщо ви відчуваєте в собі потужний потенціал, тут ви зможете розкрити його по максимуму.
 І звичайно, дух свободи тут можна сміливо порівняти з українським!</span><span class="cc-more" role="button" onclick="ccToggle(event,this)">Читати повністю</span>
             </span>
           </a>
@@ -906,7 +943,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
             </span>
             <span class="country-card__content">
               <span class="country-card__title">Ірландія</span>
-              <span class="country-card__text">Якщо ти в темі, то, певно, вже чув про те, що Ірландія за останні 10 років перетворилась на європейську кремнієву долину. В Ірландії знаходяться представництва всіх топових IT-компаній, наприклад: Microsoft, Amazon, Google, Apple, Facebook, Intel, Twitter, Linkedin, Yahoo, Oracle. 
+              <span class="country-card__text">Якщо ви в темі, то, певно, вже чули про те, що Ірландія за останні 10 років перетворилась на європейську кремнієву долину. В Ірландії знаходяться представництва всіх топових IT-компаній, наприклад: Microsoft, Amazon, Google, Apple, Facebook, Intel, Twitter, Linkedin, Yahoo, Oracle. 
 
 Ми ні на що не натякаємо, але всі ці компанії постійно полюють на успішних випускників ірландських вищих навчальних закладів!</span><span class="cc-more" role="button" onclick="ccToggle(event,this)">Читати повністю</span>
             </span>
@@ -965,31 +1002,33 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
         <input type="hidden" name="package_name" value="">
         <div class="form-group">
           <label class="control-label" for="field-feedback-name-6b095ffc59fc0">Ім'я</label>
-          <input name="fio" class="form-control" id="field-feedback-name-6b095ffc59fc0" type="text" placeholder="Твоє ім'я" aria-required="aria-required" />
+          <input name="fio" class="form-control" id="field-feedback-name-6b095ffc59fc0" type="text" placeholder="Ваше ім'я" aria-required="aria-required" />
         </div>
 
         <div class="form-group">
           <label class="control-label" for="field-feedback-phone-6b095ffc59fc0">Номер телефону</label>
-          <input name="phone" class="form-control" id="field-feedback-phone-6b095ffc59fc0" type="tel" placeholder="Напиши номер телефону" aria-required="aria-required" />
+          <input name="phone" class="form-control" id="field-feedback-phone-6b095ffc59fc0" type="tel" placeholder="Напишіть номер телефону" aria-required="aria-required" />
         </div>
 
         <div class="form-group">
           <label class="control-label" for="field-feedback-email-6b095ffc59fc0">Email</label>
-          <input class="form-control" id="field-feedback-email-6b095ffc59fc0" name="email" type="email" placeholder="Твій email">
+          <input class="form-control" id="field-feedback-email-6b095ffc59fc0" name="email" type="email" placeholder="Ваш email">
         </div>
 
         <div class="form-group">
           <label class="control-label" for="field-feedback-comment-6b095ffc59fc0">Коментар <small>(опціонально)</small></label>
-          <input type="text" name="msg" class="form-control" id="field-feedback-comment-6b095ffc59fc0" placeholder="Твій коментар">
+          <input type="text" name="msg" class="form-control" id="field-feedback-comment-6b095ffc59fc0" placeholder="Ваш коментар">
         </div>
 
         <div class="feedback-form__form-footer">
           <button class="feedback-form__form-button btn btn-default" type="submit">Надіслати</button>
         </div>
       </form>
-      <div class="feedback-form__success">
-        <div class="feedback-form__success-title">Дякую! <br> Твій запит відправлено.</div>
-        <div class="feedback-form__success-text">Наш менеджер зв'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!</div>
+      <div class="feedback-form__success fs-card">
+        <svg class="fs-ico" viewBox="0 0 163 172" aria-hidden="true"><path d="M125.193 163.749c35.783-20.66 47.61-83.575 27.862-117.779C133.307 11.766 57.945-12.2 22.162 8.46c-35.782 20.659-19.747 81.336 0 115.54 19.748 34.204 67.25 60.408 103.031 39.749z" fill="#FD0"/><polyline points="50,90 73,113 116,66" fill="none" stroke="#1443EF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="feedback-form__success-title">Дякую!</div>
+        <div class="fs-sub">Ваш запит відправлено</div>
+        <div class="feedback-form__success-text">Наш менеджер зв'яжеться з вами найближчим часом.</div>
       </div>
     </div>
   </div>
@@ -1139,7 +1178,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
           </div>
 
     <div class="feedback-form__wrap validation-wrap">
-      <h2 class="feedback-form__title">Заповни форму і ми зв&#039;яжемося з тобою!</h2>
+      <h2 class="feedback-form__title">Заповніть форму, і ми зв&#039;яжемося з вами!</h2>
       <form method="post" class="feedback-form__form" onsubmit="return demoSubmit(this)" novalidate="novalidate">
         <input type="hidden" name="action" value="send_email">
         <input type="hidden" name="nonce" value="0c185c2983">
@@ -1147,36 +1186,38 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
         <input type="hidden" name="package_name" value="">
         <div class="form-group">
           <label class="control-label" for="field-feedback-name-6b095ffc5bba5">Ім'я</label>
-          <input name="fio" class="form-control" id="field-feedback-name-6b095ffc5bba5" type="text" placeholder="Твоє ім'я" aria-required="aria-required" />
+          <input name="fio" class="form-control" id="field-feedback-name-6b095ffc5bba5" type="text" placeholder="Ваше ім'я" aria-required="aria-required" />
         </div>
 
         <div class="form-group">
           <label class="control-label" for="field-feedback-phone-6b095ffc5bba5">Номер телефону</label>
-          <input name="phone" class="form-control" id="field-feedback-phone-6b095ffc5bba5" type="tel" placeholder="Напиши номер телефону" aria-required="aria-required" />
+          <input name="phone" class="form-control" id="field-feedback-phone-6b095ffc5bba5" type="tel" placeholder="Напишіть номер телефону" aria-required="aria-required" />
         </div>
 
         <div class="form-group fg-email">
           <label class="control-label" for="field-feedback-email-6b095ffc5bba5">Email</label>
-          <input class="form-control" id="field-feedback-email-6b095ffc5bba5" name="email" type="email" placeholder="Твій email">
+          <input class="form-control" id="field-feedback-email-6b095ffc5bba5" name="email" type="email" placeholder="Ваш email">
         </div>
 
         <div class="form-group fg-comment">
           <label class="control-label" for="field-feedback-comment-6b095ffc5bba5">Коментар <small>(опціонально)</small></label>
-          <input type="text" name="msg" class="form-control" id="field-feedback-comment-6b095ffc5bba5" placeholder="Твій коментар">
+          <input type="text" name="msg" class="form-control" id="field-feedback-comment-6b095ffc5bba5" placeholder="Ваш коментар">
         </div>
 
         <div class="form-group fg-question" style="display:none">
-          <label class="control-label" for="field-feedback-question">Твоє запитання</label>
-          <textarea name="question" class="form-control" id="field-feedback-question" rows="4" placeholder="Напиши своє запитання"></textarea>
+          <label class="control-label" for="field-feedback-question">Ваше запитання</label>
+          <input type="text" name="question" class="form-control" id="field-feedback-question" placeholder="Напишіть своє запитання">
         </div>
 
         <div class="feedback-form__form-footer">
           <button class="feedback-form__form-button btn btn-default" type="submit">Записатись на консультацію</button>
         </div>
       </form>
-      <div class="feedback-form__success">
-        <div class="feedback-form__success-title">Дякую! <br> Твій запит відправлено.</div>
-        <div class="feedback-form__success-text">Наш менеджер зв'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!</div>
+      <div class="feedback-form__success fs-card">
+        <svg class="fs-ico" viewBox="0 0 163 172" aria-hidden="true"><path d="M125.193 163.749c35.783-20.66 47.61-83.575 27.862-117.779C133.307 11.766 57.945-12.2 22.162 8.46c-35.782 20.659-19.747 81.336 0 115.54 19.748 34.204 67.25 60.408 103.031 39.749z" fill="#FD0"/><polyline points="50,90 73,113 116,66" fill="none" stroke="#1443EF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="feedback-form__success-title">Дякую!</div>
+        <div class="fs-sub">Ваш запит відправлено</div>
+        <div class="feedback-form__success-text">Наш менеджер зв'яжеться з вами найближчим часом. Гарного вам дня!</div>
       </div>
     </div>
   </div>
@@ -1284,7 +1325,7 @@ var settings = {"theme_uri":"\/static\/dist\/assets\/i\/","ajax_url":"https:\/\/
           <h3 class="email-pop__title">Залишайтеся на зв’язку з YES Center</h3>
           <p class="email-pop__text">Залиште свій email, щоб отримувати запрошення на вебінари, корисні поради та матеріали про вступ.</p>
           <form onsubmit="event.preventDefault();this.style.display='none';this.parentNode.querySelector('.email-pop__ok').style.display='block'">
-            <input class="form-control" type="email" placeholder="Твій email" required>
+            <input class="form-control" type="email" placeholder="Ваш email" required>
             <button class="btn btn-default" type="submit">Підписатися</button>
           </form>
           <div class="email-pop__ok">Дякуємо! Ви підписані — чекайте запрошення на найближчий вебінар ✓</div>
@@ -1292,10 +1333,10 @@ var settings = {"theme_uri":"\/static\/dist\/assets\/i\/","ajax_url":"https:\/\/
       </div>
     </div>
   </div>
-<div class="modal fade pick-pop" id="modal-pick" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><button class="modal-close close icon-close" data-dismiss="modal" type="button" onclick="document.getElementById('modal-pick').classList.remove('is-open')"></button><div class="pick-pop__box"><h3 class="pick-pop__title">Підбери свою програму!</h3><form method="post" action="https://yescenter.com.ua/" class="intro__panel">
+<div class="modal fade pick-pop" id="modal-pick" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><button class="modal-close close icon-close" data-dismiss="modal" type="button" onclick="document.getElementById('modal-pick').classList.remove('is-open')"></button><div class="pick-pop__box"><h3 class="pick-pop__title">Підберіть свою програму!</h3><form method="post" action="https://yescenter.com.ua/" class="intro__panel">
         <input type="hidden" name="filter" value="program">
         <div class="intro__select intro__select_program">
-          <select name="sel_program" class="select2" data-placeholder="Вибери програму">
+          <select name="sel_program" class="select2" data-placeholder="Виберіть програму">
   <option data-placeholder="data-placeholder"></option>
 
       
@@ -1317,7 +1358,7 @@ var settings = {"theme_uri":"\/static\/dist\/assets\/i\/","ajax_url":"https:\/\/
   </select>
         </div>
         <div class="intro__select intro__select_country">
-          <select name="sel_country" class="select2" data-placeholder="Вибери країну">
+          <select name="sel_country" class="select2" data-placeholder="Виберіть країну">
   <option data-placeholder="data-placeholder"></option>
 
       
@@ -1400,21 +1441,21 @@ window.addEventListener('click',function(e){var t=e.target,w=t.closest&&t.closes
    consult (усі інші кнопки) — як було */
 (function(){var mode='consult';
   var MODES={
-    consult:{title:'Заповни форму і ми зв&#039;яжемося з тобою!',btn:'Записатись на консультацію',email:1,comment:1,question:0,
-      ok:'Дякую! <br> Твій запит відправлено.',okText:'Наш менеджер зв\'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!'},
-    call:{title:'Заповни форму і ми зв&#039;яжемося з тобою!',btn:'Зателефонуйте мені',email:0,comment:1,question:0,
-      ok:'Дякую! <br> Твій запит відправлено.',okText:'Наш менеджер зв\'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!'},
-    question:{title:'Постав своє запитання',btn:'Надіслати запитання',email:1,comment:0,question:1,
-      ok:'Дякуємо! <br> Твоє запитання надіслано.',okText:'Наш менеджер відповість тобі найближчим часом. Гарного дня!'}};
+    consult:{title:'Заповніть форму, і ми зв&#039;яжемося з вами!',btn:'Записатись на консультацію',email:1,comment:1,question:0,
+      ok:'Дякую!',okSub:'Ваш запит відправлено',okText:'Наш менеджер зв\'яжеться з вами найближчим часом. Гарного вам дня!'},
+    call:{title:'Заповніть форму, і ми зв&#039;яжемося з вами!',btn:'Зателефонуйте мені',email:0,comment:1,question:0,
+      ok:'Дякую!',okSub:'Ваш запит відправлено',okText:'Наш менеджер зв\'яжеться з вами найближчим часом. Гарного вам дня!'},
+    question:{title:'Поставте своє запитання',btn:'Надіслати',email:1,comment:0,question:1,
+      ok:'Дякуємо!',okSub:'Ваше запитання надіслано',okText:'Наш менеджер відповість вам найближчим часом. Гарного дня!'}};
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button,[data-toggle]');if(!t)return;
     if(t.getAttribute('href')==='#modal-feedback'||t.getAttribute('data-target')==='#modal-feedback')
       mode=t.closest('.header__consultation')?'call':(t.getAttribute('data-form')==='question'?'question':'consult');},true);
   function apply(m,c){function show(sel,on){var el=m.querySelector(sel);if(el)el.style.display=on?'':'none';}
-    var h=m.querySelector('.feedback-form__title');if(h)h.innerHTML=c.title;
+    var h=m.querySelector('.feedback-form__title');if(h){h.innerHTML=c.title;h.style.display='';}
     var b=m.querySelector('.feedback-form__form-button');if(b)b.textContent=c.btn;
     show('.fg-email',c.email);show('.fg-comment',c.comment);show('.fg-question',c.question);
     var f=m.querySelector('.feedback-form__form'),s=m.querySelector('.feedback-form__success');
-    if(f)f.style.display='';if(s){s.style.display='none';var st=s.querySelector('.feedback-form__success-title'),sx=s.querySelector('.feedback-form__success-text');if(st)st.innerHTML=c.ok;if(sx)sx.textContent=c.okText;}}
+    if(f){f.style.display='';var wr=f.closest('.feedback-form__wrap');if(wr)wr.classList.remove('submitted');[].forEach.call(f.querySelectorAll('.has-error'),function(g){g.classList.remove('has-error');});}if(s){s.style.display='none';var st=s.querySelector('.feedback-form__success-title'),sx=s.querySelector('.feedback-form__success-text');if(st)st.innerHTML=c.ok;var sb=s.querySelector('.fs-sub');if(sb)sb.textContent=c.okSub;if(sx)sx.textContent=c.okText;}}
   function init(){var m=document.getElementById('modal-feedback');var J=(window.$&&$.fn&&$.fn.modal)?window.$:window.jQuery;if(!m||!J)return;
     J(m).on('show.bs.modal',function(){apply(m,MODES[mode]||MODES.consult);mode='consult';});}
   if(document.readyState==='complete')init();else window.addEventListener('load',init);})();
@@ -1442,7 +1483,7 @@ window.addEventListener('click',function(e){var t=e.target,w=t.closest&&t.closes
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
 })();
 function rvToggle(b){var c=b.closest('.rv');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Згорнути':'Читати повністю';}
-function demoSubmit(f){f.style.display='none';var s=f.parentNode.querySelector('.feedback-form__success');if(s){s.style.display='block';}return false;}
+function demoSubmit(f){var bad=[];[].forEach.call(f.querySelectorAll('[aria-required],[name=question]'),function(el){var g=el.closest('.form-group');if(!g||g.style.display==='none'||g.offsetParent===null)return;var v=(el.value||'').trim();var ok=el.type==='tel'?v.replace(/\D/g,'').length>=9:v.length>0;if(!ok){g.classList.add('has-error');bad.push(el);if(!el._clr){el._clr=1;el.addEventListener('input',function(){g.classList.remove('has-error');});}}});if(bad.length){bad[0].focus();return false;}f.style.display='none';var tt=f.parentNode.querySelector('.feedback-form__title');if(tt)tt.style.display='none';var s=f.parentNode.querySelector('.feedback-form__success');if(s){s.style.display='block';}return false;}
 function openEmailPop(){
   var m=document.getElementById('modal-email'),WEEK=7*24*3600*1000;
   if(window._yesPopShown)return;
