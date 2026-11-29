@@ -495,6 +495,7 @@ body.modal-open ._w-video-widget{z-index:1!important}
 /* вікно «Заповни форму…» (іконка дзвінка, кнопки консультації): поля ближче одне до одного */
 #modal-feedback .form-group{margin-bottom:10px!important}
 #modal-feedback .control-label{margin-bottom:4px!important}
+#modal-feedback textarea.form-control{min-height:110px;height:auto;resize:vertical;padding-top:12px;line-height:1.4}
 </style>
 <style id="yes-modal-form-bottom">
 /* вікно форми з іконки дзвінка: більше місця під кнопкою «Записатись на консультацію» */
@@ -557,7 +558,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
 <section class="intro">
       <div class="intro__header">
         <h1 class="intro__title">Ми знаємо, як зробити вступ простішим!</h1>
-        <div class="intro__text"><p>Пошук університету, документи, заявки, дедлайни та комунікація з навчальними закладами — ми організуємо все, щоб ви не витрачали час на десятки організаційних питань.</p></div>
+        <div class="intro__text"><p>Пошук університету, документи, заявки, дедлайни та комунікація з навчальними закладами — ми координуємо все, щоб ви не витрачали час на десятки організаційних питань.</p></div>
       </div>
 <div class="intro__image intro__image_1">
         <svg class="intro__image-i" viewBox="0 0 323 379" width="323" xmlns="http://www.w3.org/2000/svg">
@@ -1053,7 +1054,7 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
         <details class="nb-card"><summary>Що робити, якщо мого рівня іноземної мови недостатньо?</summary><p>Це не означає, що навчання за кордоном вам недоступне. Залежно від країни та університету, можна спочатку пройти мовні курси або підготовчу програму, щоб підтягнути мову та підготуватися до навчання. Ми допоможемо вам підібрати відповідний варіант.</p></details>
         <details class="nb-card"><summary>Чи залишаєтеся ви на зв’язку після вступу?</summary><p>Спілкування з менеджером не закінчується в момент отримання візи, ми підтримуємо зворотний зв'язок із кожним студентом протягом усього часу навчання.</p></details>
       </div>
-      <a class="btn btn-default nb-more" href="#modal-feedback" data-toggle="modal">Поставити своє питання</a>
+      <a class="btn btn-default nb-more" href="#modal-feedback" data-toggle="modal" data-form="question">Поставити своє питання</a>
     </section>
   </div>
 </main>
@@ -1154,14 +1155,19 @@ html body .header .header__aside a.header__consultation.btn:active{scale:.9}
           <input name="phone" class="form-control" id="field-feedback-phone-6b095ffc5bba5" type="tel" placeholder="Напиши номер телефону" aria-required="aria-required" />
         </div>
 
-        <div class="form-group">
+        <div class="form-group fg-email">
           <label class="control-label" for="field-feedback-email-6b095ffc5bba5">Email</label>
           <input class="form-control" id="field-feedback-email-6b095ffc5bba5" name="email" type="email" placeholder="Твій email">
         </div>
 
-        <div class="form-group">
+        <div class="form-group fg-comment">
           <label class="control-label" for="field-feedback-comment-6b095ffc5bba5">Коментар <small>(опціонально)</small></label>
           <input type="text" name="msg" class="form-control" id="field-feedback-comment-6b095ffc5bba5" placeholder="Твій коментар">
+        </div>
+
+        <div class="form-group fg-question" style="display:none">
+          <label class="control-label" for="field-feedback-question">Твоє запитання</label>
+          <textarea name="question" class="form-control" id="field-feedback-question" rows="4" placeholder="Напиши своє запитання"></textarea>
         </div>
 
         <div class="feedback-form__form-footer">
@@ -1388,12 +1394,29 @@ window.addEventListener('click',function(e){var t=e.target,w=t.closest&&t.closes
         var b=p.animate([frame(getComputedStyle(p)),zero],{duration:260,easing:'ease-in'});b.onfinish=function(){d.open=false;d._busy=false;};}
     });});}
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);})();
-/* CALL_BTN: коли форму відкрито з іконки дзвінка в шапці — кнопка «Зателефонуйте мені», в інших випадках «Записатись на консультацію» */
-(function(){var fromCall=false;
+/* FORM_MODES: одне вікно #modal-feedback, три різні форми:
+   call (іконка дзвінка) — без поля Email, кнопка «Зателефонуйте мені»;
+   question («Поставити своє питання») — ім'я, телефон, email, поле запитання;
+   consult (усі інші кнопки) — як було */
+(function(){var mode='consult';
+  var MODES={
+    consult:{title:'Заповни форму і ми зв&#039;яжемося з тобою!',btn:'Записатись на консультацію',email:1,comment:1,question:0,
+      ok:'Дякую! <br> Твій запит відправлено.',okText:'Наш менеджер зв\'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!'},
+    call:{title:'Заповни форму і ми зв&#039;яжемося з тобою!',btn:'Зателефонуйте мені',email:0,comment:1,question:0,
+      ok:'Дякую! <br> Твій запит відправлено.',okText:'Наш менеджер зв\'яжеться з вами і дасть вам консультацію з усіх питань. Гарного вам дня!'},
+    question:{title:'Постав своє запитання',btn:'Надіслати запитання',email:1,comment:0,question:1,
+      ok:'Дякуємо! <br> Твоє запитання надіслано.',okText:'Наш менеджер відповість тобі найближчим часом. Гарного дня!'}};
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button,[data-toggle]');if(!t)return;
-    if(t.getAttribute('href')==='#modal-feedback'||t.getAttribute('data-target')==='#modal-feedback')fromCall=!!t.closest('.header__consultation');},true);
+    if(t.getAttribute('href')==='#modal-feedback'||t.getAttribute('data-target')==='#modal-feedback')
+      mode=t.closest('.header__consultation')?'call':(t.getAttribute('data-form')==='question'?'question':'consult');},true);
+  function apply(m,c){function show(sel,on){var el=m.querySelector(sel);if(el)el.style.display=on?'':'none';}
+    var h=m.querySelector('.feedback-form__title');if(h)h.innerHTML=c.title;
+    var b=m.querySelector('.feedback-form__form-button');if(b)b.textContent=c.btn;
+    show('.fg-email',c.email);show('.fg-comment',c.comment);show('.fg-question',c.question);
+    var f=m.querySelector('.feedback-form__form'),s=m.querySelector('.feedback-form__success');
+    if(f)f.style.display='';if(s){s.style.display='none';var st=s.querySelector('.feedback-form__success-title'),sx=s.querySelector('.feedback-form__success-text');if(st)st.innerHTML=c.ok;if(sx)sx.textContent=c.okText;}}
   function init(){var m=document.getElementById('modal-feedback');var J=(window.$&&$.fn&&$.fn.modal)?window.$:window.jQuery;if(!m||!J)return;
-    J(m).on('show.bs.modal',function(){var b=m.querySelector('.feedback-form__form-button');if(b)b.textContent=fromCall?'Зателефонуйте мені':'Записатись на консультацію';fromCall=false;});}
+    J(m).on('show.bs.modal',function(){apply(m,MODES[mode]||MODES.consult);mode='consult';});}
   if(document.readyState==='complete')init();else window.addEventListener('load',init);})();
 /* TEXT_MINUS_1: увесь текст на 1px менше, крім заголовків */
 (function(){
